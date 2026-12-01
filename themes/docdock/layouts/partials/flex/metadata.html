@@ -42,6 +42,12 @@
             </span>
         </div>
         {{ end }}
+        {{ with .Params.duration }}
+        <div class="metadata-row">
+            <span class="metadata-label">{{ i18n "estimated-time" }}</span>
+            <span class="metadata-value">{{ . }}</span>
+        </div>
+        {{ end }}
         {{ with .Param "download" }}
         <div class="metadata-row">
             <span class="metadata-label">{{ i18n "download" }}</span>

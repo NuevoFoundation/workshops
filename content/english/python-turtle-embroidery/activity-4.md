@@ -2,12 +2,13 @@
 title: "Activity 4: Mini-activity - rounded corners"
 date: 2026-11-06
 draft: false
+duration: "7 minutes"
 weight: 6
 ---
 
 ## A softer frame for Nuvi
 
-The large rounded rectangle gives Nuvi's body and face area their shape. We can build a practice frame by joining straight lines to quarter-circle corners. **Time: about 7 minutes.**
+The large rounded rectangle gives Nuvi's body and face area their shape. We can build a practice frame by joining straight lines to quarter-circle corners.
 
 Each rounded corner replaces part of two straight edges. If the corner radius is `radius`, the horizontal straight section is `width - 2 * radius`; the vertical one is `height - 2 * radius`.
 

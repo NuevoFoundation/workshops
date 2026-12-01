@@ -54,6 +54,9 @@ other = "前提条件:"
 [difficulty]
 other = "难度:"
 
+[estimated-time]
+other = "预计用时:"
+
 [download]
 other = "下载:"
 

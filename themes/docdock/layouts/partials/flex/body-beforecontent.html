@@ -69,7 +69,7 @@
     {{- end}} -->
 
 
-    {{ if isset .Params "difficulties" }}
+    {{ if or (isset .Params "difficulties") .Params.duration }}
     {{- partial "flex/metadata.html" . }}
     {{else}}
 

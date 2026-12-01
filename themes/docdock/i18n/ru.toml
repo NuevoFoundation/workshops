@@ -54,6 +54,9 @@ other = "Сначала закончи:"
 [difficulty]
 other = "Сложность:"
 
+[estimated-time]
+other = "Примерное время:"
+
 [download]
 other = "Скачать:"
 

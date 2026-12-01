@@ -2,12 +2,13 @@
 title: "Activity 5: Put Nuvi's design together"
 date: 2026-11-06
 draft: false
+duration: "15 minutes"
 weight: 7
 ---
 
 ## A personal touch for Nuvi
 
-Time for Nuvi's wardrobe reveal! Combine the ideas you practiced into a recognizable robot outline, then personalize its colors. **Time: about 15 minutes.**
+Time for Nuvi's wardrobe reveal! Combine the ideas you practiced into a recognizable robot outline, then personalize its colors.
 
 ### From practice shapes to a complete outline
 

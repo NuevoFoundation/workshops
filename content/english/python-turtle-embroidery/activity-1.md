@@ -2,12 +2,13 @@
 title: "Activity 1: Draw a patch border"
 date: 2026-11-06
 draft: false
+duration: "10 minutes"
 weight: 3
 ---
 
 ## Give Nuvi a starting shape
 
-Nuvi's first idea is a square border for a patch. Let's draw it before deciding where the stitches would go. **Time: about 10 minutes.**
+Nuvi's first idea is a square border for a patch. Let's draw it before deciding where the stitches would go.
 
 ### Meet the turtle
 

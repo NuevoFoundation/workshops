@@ -2,12 +2,13 @@
 title: "Activity 3: Mini-activity - partial circles"
 date: 2026-11-06
 draft: false
+duration: "7 minutes"
 weight: 5
 ---
 
 ## Curves for Nuvi's sides and top
 
-Nuvi's outline has curved pieces at the sides and on top. Let's practice drawing just part of a circle rather than a whole one. **Time: about 7 minutes.**
+Nuvi's outline has curved pieces at the sides and on top. Let's practice drawing just part of a circle rather than a whole one.
 
 A **radius** is the distance from a circle's center to its edge. An **arc** is part of a circle. `turtle.circle(radius, extent)` draws an arc, where `extent` is the angle around the circle:
 

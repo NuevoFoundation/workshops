@@ -348,6 +348,54 @@ class WorkshopExplorerTests(unittest.TestCase):
         self.page.goto(urljoin(self.base_url, csharp_link.get_attribute("href")))
         self.page.wait_for_url(self.base_url + "/csharp-basics/")
 
+    def test_page_local_duration_metadata(self):
+        estimates = {
+            "": "55-65 minutes",
+            "activity-1/": "10 minutes",
+            "activity-2/": "12 minutes",
+            "activity-3/": "7 minutes",
+            "activity-4/": "7 minutes",
+            "activity-5/": "15 minutes",
+        }
+        for width in [1440, 390]:
+            self.page.set_viewport_size({"width": width, "height": 900})
+            for path, estimate in estimates.items():
+                with self.subTest(width=width, path=path):
+                    self.page.goto(
+                        self.base_url + "/python-turtle-embroidery/" + path,
+                        wait_until="domcontentloaded",
+                    )
+                    row = self.page.locator(".metadata-row").filter(
+                        has=self.page.locator(".metadata-label").get_by_text(
+                            "Estimated time:", exact=True
+                        )
+                    )
+                    self.assertEqual(row.count(), 1)
+                    self.assertTrue(row.is_visible())
+                    self.assertEqual(row.locator(".metadata-value").inner_text(), estimate)
+                    self.assertLessEqual(
+                        row.evaluate("(r) => r.scrollWidth"),
+                        row.evaluate("(r) => r.clientWidth"),
+                    )
+
+    def test_no_duration_row_without_page_estimate(self):
+        for path in [
+            "/python-turtle-embroidery/answer-key/",
+            "/python-turtle-embroidery/codebunga-embroidery-support/",
+            "/python-turtle/",
+            "/python-turtle/activity-1/",
+        ]:
+            with self.subTest(path=path):
+                self.page.goto(self.base_url + path, wait_until="domcontentloaded")
+                self.assertEqual(
+                    self.page.locator(".metadata-label").get_by_text(
+                        "Estimated time:", exact=True
+                    ).count(),
+                    0,
+                )
+                if path.startswith("/python-turtle-embroidery/"):
+                    self.assertEqual(self.page.locator(".metadata-row").count(), 0)
+
     def test_mobile_keyboard_selection_and_pale_green(self):
         self.open_catalog("/pt-br/")
         self.page.set_viewport_size({"width": 390, "height": 844})

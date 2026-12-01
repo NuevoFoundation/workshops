@@ -151,11 +151,23 @@ Any clothing choice is valid. Students do not need to provide personal informati
 
 ## Facilitator notes
 
-Student activities use the embedded Codebunga editors, not IDLE or terminal commands. Verify those embeds load on the venue's network before the session. For now, students paste the supplied code into a shared blank Turtle starter; Reset restores that starter, not the activity program.
+Student activities use the embedded Codebunga editors, not IDLE or terminal commands. Verify those embeds load on the venue's network before the session. Dedicated hosted activity projects are not yet available, so students paste the supplied code into a shared blank Turtle starter; Reset restores that starter, not the activity program.
 
-With both mini-activities, allow approximately 55-65 minutes rather than assuming all five fit the original 45-minute target. Preserve the full sequence. The prepared Nuvi curve helper is intentionally supplied: interpolation and machine formats are not additional student tasks.
+With both mini-activities, allow approximately 55-65 minutes rather than assuming all five fit the original 45-minute target. A suggested 59-minute schedule is:
 
-The original [TurtleThread export program](../media/nuvi_turtlethread.py) remains unchanged for a separate facilitator export. [Codebunga implementation notes](../codebunga-embroidery-support/) document the runtime, package loader, virtual filesystem, SVG preview, binary downloads, and acceptance checks needed to bring that export into the editor.
+| Part | Minutes |
+|---|---|
+| Get ready and practice using the editor | 5 |
+| Activity 1: squares | 10 |
+| Activity 2: stitch gaps and travel | 12 |
+| Activity 3: partial circles | 7 |
+| Activity 4: rounded corners | 7 |
+| Activity 5: personalize Nuvi | 15 |
+| Share designs | 3 |
+
+Preserve all five activities; allow extra time rather than rushing past the curve practice. The prepared Nuvi curve helper is intentionally supplied: interpolation and machine formats are not additional student tasks.
+
+Codebunga's current runtime does not support `turtlethread` or `pyembroidery`; student programs create drawing previews, not stitch-file exports. The original [TurtleThread export program](../media/nuvi_turtlethread.py) remains unchanged for a separate facilitator export. [Codebunga implementation notes](../codebunga-embroidery-support/) document the runtime, package loader, virtual filesystem, SVG preview, binary downloads, and acceptance checks needed to bring that export into the editor.
 
 The original export produces running-stitch outlines, not a filled patch. Its SVG retains chosen hex colors, but its PES uses a limited palette. Its 2 mm stitch setting is a target, with recorded movements reaching about 2.64 mm in the tested desktop setup. Neither the student drawing nor an SVG certifies sewability.
 

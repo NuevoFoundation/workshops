@@ -2,12 +2,13 @@
 title: "Activity 2: Plan stitches and travel"
 date: 2026-11-06
 draft: false
+duration: "12 minutes"
 weight: 4
 ---
 
 ## Two motifs, no unwanted connector
 
-Nuvi wants two little square **motifs**, or repeated design elements, on a sleeve. Drawing a line between them would spoil the design! **Time: about 12 minutes.**
+Nuvi wants two little square **motifs**, or repeated design elements, on a sleeve. Drawing a line between them would spoil the design!
 
 ### Model stitches with the drawing turtle
 
