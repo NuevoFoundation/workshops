@@ -14,16 +14,16 @@ Nuvi wants two little square **motifs**, or repeated design elements, on a sleev
 
 We will use ordinary Python Turtle to **simulate**, or model, embroidery movements. Each dot represents a planned needle penetration, and each line between dots represents thread. The editor draws a picture; it does not create a machine stitch plan.
 
-**TurtleThread** is an extra Python package that can record real stitch patterns. It is not available in Codebunga yet. Here is how our drawing model connects to its ideas:
+Here is how our Python Turtle drawing connects to embroidery concepts:
 
-| Drawing model | Embroidery idea |
+| Python Turtle drawing | Embroidery concept |
 |---|---|
 | `turtle.penup()` before `goto()` | Travel without sewing a connecting line, similar to a jump |
 | `turtle.pendown()` and repeated short movements | A running-stitch path |
 | `turtle.dot(3)` after each movement | A visible marker for a planned needle penetration |
 | `turtle.goto(x, y)` | A position: x is left/right, y is down/up |
 
-A **running stitch** is a sequence of small stitches along a line. In our model, **10 design units represent 1 millimeter**, matching TurtleThread's units. A 20-unit step represents 2 mm; ten steps make a 200-unit side, representing 20 mm.
+A **running stitch** is a sequence of small stitches along a line. For this teaching model, we choose **10 design units = 1 millimeter**. This is our convention, not a built-in rule of Python Turtle: Turtle's drawing units do not inherently represent millimeters. A 20-design-unit step represents 2 mm; ten steps make a 200-design-unit side, representing 20 mm.
 
 `display_scale = 0.5` makes the drawing fit the result area. It changes screen size only, not the model's dimensions. This is not a calibration of your monitor to physical millimeters.
 
@@ -64,7 +64,7 @@ You should see two squares with dots along their sides and **no line between the
 
 ### Check the distance
 
-The first square starts at x = -250 and ends its right edge at x = -50, because its side is 200 units. The second starts at x = 50. The gap is therefore `50 - (-50) = 100` units, or **10 mm**.
+The first square starts at x = -250 and ends its right edge at x = -50, because its side is 200 design units. The second starts at x = 50. The gap is therefore `50 - (-50) = 100` design units. Using our convention of **10 design units = 1 mm**, divide by 10: `100 / 10 = 10` mm. These are design coordinates before `display_scale` is applied.
 
 Pen-up travel does not draw across that gap. In a real embroidery plan, the corresponding movement must be recorded as a jump. Thread may also need trimming, or cutting, between separate parts. Whether a machine performs a requested trim depends on its capabilities and the export format.
 
@@ -75,7 +75,7 @@ Move the second motif so the model's gap becomes **20 mm**, while keeping both s
 Explain which movement must be a jump and why changing screen zoom would not change the pattern's physical dimensions.
 
 {{% notice tip %}}
-20 mm is 200 TurtleThread units. The first square's right edge is still x = -50. Add the desired gap to that coordinate to find the second starting x. Change only the second number in `(-250, 50)`.
+In our model, 20 mm is 200 design units. The first square's right edge is still x = -50. Add the desired gap to that coordinate to find the second starting x. Change only the second number in `(-250, 50)`.
 {{% /notice %}}
 
 {{% notice warning %}}

@@ -22,7 +22,7 @@ Python's built-in `turtle` module moves a drawing cursor around a canvas. Callin
 | `turtle.pendown()` | Draws while moving | Similar to making stitches along a path |
 | `turtle.color("purple")` | Changes the drawing color | Represents a thread choice, but does not change physical thread |
 
-An **angle** measures a turn. Four 90-degree turns make one full turn of 360 degrees. A `for` loop repeats the same indented instructions; `range(4)` gives us four sides.
+An **angle** measures a turn. Four 90-degree turns make one full turn of 360 degrees. A `for` loop repeats a group of instructions; `range(4)` makes that group run four times, once for each side.
 
 ### Draw your first border
 
@@ -46,6 +46,10 @@ for edge in range(4):
 
 turtle.done()
 ```
+
+**Indentation** means the spaces at the beginning of a line. The colon (`:`) at the end of `for edge in range(4):` introduces the loop's block of instructions. Both `turtle.forward(side)` and `turtle.left(90)` start with **four spaces**, so they belong to the same block: move forward, then turn left, and repeat that pair four times.
+
+Returning to the left margin, as `turtle.done()` does, ends the loop's block. That line runs once after all four repetitions, not once per side.
 
 <iframe title="Interactive Python Turtle code editor for drawing a honeycomb" src="https://codebunga.com/embed/bkgcqzrx" width="100%" height="600" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
 
@@ -72,7 +76,7 @@ Change the values in `turtle.color(...)` and `side = ...`, not the number of sid
 {{% /notice %}}
 
 {{% notice warning %}}
-If the square does not close, check that both loop instructions have four spaces in front of them and that the turn is `90`, not `"90"`. If you reset the editor, paste the complete starting program again.
+If the square does not close, check the colon after `range(4)` and keep both movement instructions aligned with four leading spaces so the move and turn repeat together. Keep `turtle.done()` at the left margin and check that the turn is `90`, not `"90"`. If you reset the editor, paste the complete starting program again.
 {{% /notice %}}
 
 Nice work! You have a drawing path. Next, you will use drawing dots and pen-up travel to model where stitches would go.
