@@ -54,6 +54,9 @@ other = "Алдын ала шарттар:"
 [difficulty]
 other = "Кыйынчылык:"
 
+[estimated-time]
+other = "Болжолдуу убакыт:"
+
 [download]
 other = "Жүктөп алуу:"
 

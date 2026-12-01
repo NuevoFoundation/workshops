@@ -54,6 +54,9 @@ other = "Requisito previo:"
 [difficulty]
 other = "Dificultad:"
 
+[estimated-time]
+other = "Tiempo estimado:"
+
 [download]
 other = "Descargar:"
 

@@ -100,6 +100,20 @@ weight: 3
 ---
 ```
 
+## Estimated time
+
+Add optional `duration` text to a workshop landing page or an individual activity
+to display an **Estimated time** row in its Workshop Resources panel:
+
+```yaml
+duration: "55-65 minutes"
+```
+
+For an activity, use its own estimate, such as `duration: "12 minutes"`. Duration
+is page-local: setting the workshop total does not display it on child pages.
+Omit the field to leave out the row. Write the value, including units, in the
+page's language; the row label is translated by the theme.
+
 ## Answer key fields
 
 Answer keys should be hidden from navigation:
