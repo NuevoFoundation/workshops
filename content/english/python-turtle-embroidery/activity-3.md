@@ -20,6 +20,10 @@ A **radius** is the distance from a circle's center to its edge. An **arc** is p
 
 With a positive radius, the circle's center is to the turtle's left. Its starting direction matters! `setheading(0)` faces right, `90` faces up, `180` faces left, and `270` faces down.
 
+Read the function call in the diagram: the **radius argument** sets the circle's size, while the **extent argument** sets how much of it to draw. This example starts facing right; the program below places its arcs at different headings.
+
+<img src="../media/circle-arguments.svg" alt="Annotated turtle.circle(40, 180): function name, radius 40, and extent 180 degrees. Starting at (0, 0) facing right, the turtle draws the right half of a circle counterclockwise around center (0, 40), ending at (0, 80) facing left. Radius sets size; extent sets the fraction drawn." width="100%" style="max-width: 380px;">
+
 ### Try three separate arcs
 
 Copy this program into the editor below and press **Run**:

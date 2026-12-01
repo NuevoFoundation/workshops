@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 738" role="img" aria-labelledby="circle-title circle-description">
+  <title id="circle-title">Read turtle.circle(40, 180) and follow its half circle</title>
+  <desc id="circle-description">Number 1 labels turtle.circle, the function name. Number 2 labels 40, the radius argument controlling circle size. Number 3 labels 180, the extent argument in degrees, which draws half the circle. Starting at (0, 0) facing east, the positive radius places the center 40 drawing units to the turtle's left, at (0, 40). The solid path curves counterclockwise along the right half of the circle, ending at (0, 80) facing west. The dashed left half is not drawn. Radius sets size; extent sets the fraction drawn.</desc>
+  <defs>
+    <marker id="heading-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#252525"/>
+    </marker>
+    <marker id="curve-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#245b85"/>
+    </marker>
+  </defs>
+  <rect width="380" height="738" rx="12" fill="#ffffff"/>
+  <g font-family="sans-serif" font-size="20" fill="#252525">
+    <g text-anchor="middle" font-weight="bold">
+      <text x="118" y="27">1</text>
+      <text x="240" y="27">2</text>
+      <text x="305" y="27">3</text>
+    </g>
+    <text x="24" y="62" font-family="monospace" font-size="24" textLength="316.8" lengthAdjust="spacingAndGlyphs">turtle.circle(40, 180)</text>
+    <g stroke="#252525" stroke-width="2">
+      <path d="M24 72H211"/>
+      <path d="M226 72H254"/>
+      <path d="M283 72H326"/>
+    </g>
+    <text x="24" y="112" font-weight="bold">1. Function name: turtle.circle</text>
+    <text x="24" y="140">The instruction to draw a circle.</text>
+    <text x="24" y="182" font-weight="bold">2. Radius argument: 40</text>
+    <text x="24" y="210">Size: 40 units from center to edge.</text>
+    <text x="24" y="252" font-weight="bold">3. Extent argument: 180 degrees</text>
+    <text x="24" y="280">Amount drawn: half of 360 degrees.</text>
+    <path d="M24 302H356" stroke="#777777"/>
+    <text x="24" y="334" font-weight="bold">End: (0, 80)</text>
+    <text x="24" y="360">Heading 180: west / left</text>
+    <path d="M190 385H80" fill="none" stroke="#252525" stroke-width="3" marker-end="url(#heading-arrow)"/>
+    <path d="M190 385A100 100 0 0 0 190 585" fill="none" stroke="#777777" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M190 585A100 100 0 0 0 290 485A100 100 0 0 0 190 385" fill="none" stroke="#245b85" stroke-width="5" marker-mid="url(#curve-arrow)"/>
+    <path d="M190 485V585" stroke="#252525" stroke-width="2"/>
+    <path d="M183 485H197M183 585H197" stroke="#252525" stroke-width="2"/>
+    <circle cx="190" cy="485" r="5" fill="#252525"/>
+    <circle cx="190" cy="585" r="6" fill="#252525"/>
+    <rect x="184" y="379" width="12" height="12" fill="#252525"/>
+    <text x="24" y="474" font-weight="bold">Center</text>
+    <text x="24" y="500">(0, 40)</text>
+    <path d="M112 485H179" stroke="#252525" stroke-width="1.5"/>
+    <text x="202" y="536" font-size="18">40 units</text>
+    <path d="M190 585H300" fill="none" stroke="#252525" stroke-width="3" marker-end="url(#heading-arrow)"/>
+    <text x="24" y="626" font-weight="bold">Start: (0, 0)</text>
+    <text x="24" y="652">Heading 0: east / right</text>
+    <text x="24" y="690" font-weight="bold">Solid: draw counterclockwise.</text>
+    <text x="24" y="718">Dashed: half not drawn.</text>
+  </g>
+</svg>
