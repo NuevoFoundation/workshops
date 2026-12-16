@@ -89,6 +89,18 @@ screenfilled([(-23+2.5*math.cos(i*math.pi/24), 22.5+5.8*math.sin(i*math.pi/24)) 
 screenfilled([(23+2.5*math.cos(i*math.pi/24), 22.5+5.8*math.sin(i*math.pi/24)) for i in range(49)], "orange")
 ```
 
+## How does the code draw Nuvi?
+
+The program uses Turtle as a drawing pen. `speed(0)` draws quickly, `hideturtle()` hides the turtle, and `pensize(3)` sets the line width.
+
+A pair like `(-40, 7)` is a point: the first number is the left-right position (x), and the second is the down-up position (y). Lists of points describe the shapes.
+
+`path(points)` is a reusable function. It lifts the pen with `penup()`, moves to the first point, puts the pen down with `pendown()`, and uses a loop to connect the remaining points with lines.
+
+`filled(points, shade)` also connects the points and returns to the start. `begin_fill()` and `end_fill()` color the closed shape. The shade tells Turtle which color to use.
+
+The sections build Nuvi one part at a time: the base, body and arms, ears and dome, screen, and eyes. Some helpers adjust the points, and `math.sin()` and `math.cos()` help make points along curves. You can explore the drawing without understanding all the math yet!
+
 ## Try it yourself
 
 Find the two lines under `# Warm orange eyes`. Change `"orange"` in both lines to another color, such as `"blue"`, and run the program again. What changed?
