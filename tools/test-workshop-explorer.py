@@ -260,6 +260,66 @@ class WorkshopExplorerTests(unittest.TestCase):
         self.assertEqual(self.page.locator(".we-active-count").inner_text(), "2")
         self.assertIn("#prereq=", self.page.url)
 
+    def test_search_finds_localized_categories_with_filters_closed(self):
+        for path, key in [("/", "games"), ("/", "beginner"), ("/", "javascript"), ("/es/", "games")]:
+            with self.subTest(path=path, key=key):
+                self.open_catalog(path)
+                chip = self.page.locator(f'.we-chip[data-value="{key}"]')
+                label = chip.locator("span").inner_text()
+                chip.click()
+                tagged = set(self.visible_titles())
+                self.assertTrue(tagged)
+                self.page.locator("#we-clear").click()
+                self.page.locator("#we-toggle").click()
+                self.assertTrue(self.page.locator("#we-body").is_hidden())
+                search = self.page.locator("#we-search-input")
+                self.assertTrue(search.is_visible())
+                text_matches = {
+                    card["title"] for card in self.cards.evaluate_all(
+                        "(cards) => cards.map(c => c.dataset)"
+                    )
+                    if any(label.lower() in card[field].lower() for field in ("title", "description"))
+                }
+                search.fill(label.upper())
+                self.page.wait_for_function("location.hash.includes('q=')")
+                self.assertEqual(self.visible_titles(), sorted(tagged | text_matches))
+                status = self.page.locator(".workshop-explorer-filters").get_by_role("status")
+                self.assertEqual(status.count(), 1)
+                self.assertEqual(status.get_attribute("aria-live"), "polite")
+                unit = "talleres" if path == "/es/" else "workshops"
+                self.assertEqual(status.inner_text(), f"{len(self.visible_titles())} {unit}")
+                search.fill("zz-no-such-workshop")
+                self.page.locator(".workshop-explorer-empty").wait_for(state="visible")
+                self.assertEqual(status.inner_text(), f"0 {unit}")
+
+    def test_search_matches_partial_titles_and_descriptions_but_not_partial_tags(self):
+        search = self.page.locator("#we-search-input")
+        search.fill("JavaS")
+        self.page.wait_for_function("location.hash.includes('q=JavaS')")
+        self.assertIn("Blocks: Create Music with EarSketch", self.visible_titles())
+        self.assertNotIn("React: Costa Rica Adventure", self.visible_titles())
+        search.fill("World Cu")
+        self.page.wait_for_function("location.hash.includes('q=World%20Cu')")
+        self.assertIn("World Cup 2026", self.visible_titles())
+
+    def test_topic_grouping_keeps_every_matching_card_and_counts_it_once(self):
+        original = self.cards.all_inner_texts()
+        self.page.locator('.we-chip[data-value="games"]').click()
+        expected = self.visible_titles()
+        count = self.page.locator(".we-result-count").inner_text()
+        self.page.locator("#we-groupby").select_option("topics")
+        games = self.page.locator(".workshop-explorer-group").filter(
+            has=self.page.get_by_role("heading", name="Games", exact=True)
+        )
+        titles = games.locator(".workshop-button:visible").evaluate_all(
+            "(cards) => cards.map(c => c.dataset.title)"
+        )
+        self.assertEqual(sorted(titles), expected)
+        self.assertEqual(self.page.locator(".we-result-count").inner_text(), count)
+        self.assertEqual(set(self.visible_titles()), set(expected))
+        self.page.locator("#we-clear").click()
+        self.assertEqual(self.cards.all_inner_texts(), original)
+
     def test_grouping_and_missing_metadata(self):
         total = self.cards.count()
         missing = self.page.locator('.workshop-button[data-prereq=""]').count()
