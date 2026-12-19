@@ -122,11 +122,6 @@
   transform: translate(2px, -2px);
 }
 
-/* hide search when collapsed too, for a tidy minimised state */
-.workshop-explorer-filters.is-collapsed .we-search {
-  display: none;
-}
-
 /* ---------- search input ---------- */
 .workshop-explorer-filters .we-search {
   position: relative;
