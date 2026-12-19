@@ -34,6 +34,8 @@
     {{- $currentNode := .currentnode -}}
     {{- if ne .menu.Params.hidden true -}}
         {{- if hasPrefix $currentNode.Permalink .menu.Permalink -}}
+            {{/* The last lesson has no successor to replace an ancestor's Next link. */}}
+            {{- $currentNode.Scratch.Delete "nextPage" -}}
             {{- $currentNode.Scratch.Set "NextPageOK" "OK" -}}
             {{- $currentNode.Scratch.Set "prevPage" ($currentNode.Scratch.Get "prevPageTmp") -}}
         {{- else -}}
@@ -43,13 +45,12 @@
             {{- end -}}
         {{- end -}}
         {{- $currentNode.Scratch.Set "prevPageTmp" .menu -}}
-        {{- $currentNode.Scratch.Set "pages" .menu.Pages -}}
+        {{- $pages := .menu.Pages -}}
         {{- if .menu.IsHome -}}
-            {{- $currentNode.Scratch.Set "pages" .menu.Sections -}}
+            {{- $pages = .menu.Sections -}}
         {{- else if .menu.Sections -}}
-            {{- $currentNode.Scratch.Set "pages" (.menu.Pages | union .menu.Sections) -}}
+            {{- $pages = .menu.Pages | union .menu.Sections -}}
         {{- end -}}
-        {{- $pages := ($currentNode.Scratch.Get "pages") -}}
 
         {{- range $pages.ByWeight -}}
             {{- template "menu-nextprev" dict "menu" . "currentnode" $currentNode -}}
