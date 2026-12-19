@@ -469,8 +469,8 @@
   transform: translate(2px, -2px);
 }
 
-.workshop-explorer-filters .we-result-count {
-  margin-left: auto;
+.workshop-explorer-filters .we-result-count:not(:empty) {
+  align-self: flex-end;
   font-family: "Space Mono", monospace;
   font-size: 0.85rem;
   font-weight: 700;
@@ -537,7 +537,7 @@
     width: 100%;
     margin-bottom: 0.15rem;
   }
-  .workshop-explorer-filters .we-result-count {
-    margin-left: 0;
+  .workshop-explorer-filters .we-result-count:not(:empty) {
+    align-self: flex-start;
   }
 }

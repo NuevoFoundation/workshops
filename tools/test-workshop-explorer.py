@@ -271,6 +271,7 @@ class WorkshopExplorerTests(unittest.TestCase):
                 self.assertTrue(tagged)
                 self.page.locator("#we-clear").click()
                 self.page.locator("#we-toggle").click()
+                self.assertTrue(self.page.locator("#we-body").is_hidden())
                 search = self.page.locator("#we-search-input")
                 self.assertTrue(search.is_visible())
                 text_matches = {
@@ -282,6 +283,14 @@ class WorkshopExplorerTests(unittest.TestCase):
                 search.fill(label.upper())
                 self.page.wait_for_function("location.hash.includes('q=')")
                 self.assertEqual(self.visible_titles(), sorted(tagged | text_matches))
+                status = self.page.locator(".workshop-explorer-filters").get_by_role("status")
+                self.assertEqual(status.count(), 1)
+                self.assertEqual(status.get_attribute("aria-live"), "polite")
+                unit = "talleres" if path == "/es/" else "workshops"
+                self.assertEqual(status.inner_text(), f"{len(self.visible_titles())} {unit}")
+                search.fill("zz-no-such-workshop")
+                self.page.locator(".workshop-explorer-empty").wait_for(state="visible")
+                self.assertEqual(status.inner_text(), f"0 {unit}")
 
     def test_search_matches_partial_titles_and_descriptions_but_not_partial_tags(self):
         search = self.page.locator("#we-search-input")
