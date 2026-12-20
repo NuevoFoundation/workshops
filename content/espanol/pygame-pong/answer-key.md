@@ -36,7 +36,7 @@ self.paddles.append(Paddle(  # La paleta izquierda
 ### Actividad 4
 
 ```python
- self.paddles.append(Paddle(  # La paleta derecha
+self.paddles.append(Paddle(  # La paleta derecha
       self.BALL_VELOCITY,
       pygame.K_UP,
       pygame.K_DOWN,
@@ -56,17 +56,8 @@ font_name = pygame.font.match_font(font_label)
 
 ### Actividad 6
 
-```python
-if ball.x < 0
-    self.RIGHTSCORE = self.RIGHTSCORE + 1
-    ball.x = self.BALLXSTARTPOSITION
-    ball.y = self.BALLYSTARTPOSITION
-    ball.velocity = self.BALL_VELOCITY
-    ball.angle = self.BALL_ANGLE
-```
+Cuando la pelota pasa el borde derecho, el jugador de la izquierda gana un punto. Usa `if ball.x >= self.WIDTH:` en el bloque que suma ese punto y devuelve la pelota al centro. La condición `ball.x < 0` comprueba el borde izquierdo.
 
 ### Actividad 7
 
-```python
-if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-```
+Cambia `pygame.K_BACKSPACE` por `pygame.K_ESCAPE` en la condición `if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:`. Conserva las líneas con sangría que cierran el juego.

@@ -157,6 +157,20 @@ class WorkshopExplorerTests(unittest.TestCase):
         self.assertEqual(self.page.locator("#we-toggle").count(), 0)
         self.assertGreater(self.page.locator(".workshop-button").count(), 0)
 
+    def test_spanish_workshops_match_their_level_and_topic(self):
+        self.open_catalog("/es/")
+        for slug, level, topic in [
+            ("python-basics", "beginner", "programming-basics"),
+            ("logic-gates", "beginner", "hardware"),
+            ("pygame-pong", "intermediate", "games"),
+        ]:
+            with self.subTest(workshop=slug):
+                self.page.locator("#we-clear").click()
+                self.page.locator(f'.we-chip[data-value="{level}"]').click()
+                self.page.locator(f'.we-chip[data-value="{topic}"]').click()
+                link = self.page.locator(f'.workshop-button-title a[href$="/es/{slug}/"]')
+                self.assertTrue(link.is_visible())
+
     def test_selection_combines_with_existing_filters_and_clears(self):
         total = self.cards.count()
         self.chip("Python Basics").click()
@@ -206,6 +220,21 @@ class WorkshopExplorerTests(unittest.TestCase):
             machine_learning.locator(".workshop-button-title").inner_text(),
             "Machine Learning: Linear Regression",
         )
+
+    def test_lesson_videos_fit_small_screens_without_resizing_editors(self):
+        for path in ["/python-turtle/the-basics/", "/python-turtle/activity-3/"]:
+            self.page.goto(self.base_url + path, wait_until="domcontentloaded")
+            for width in [320, 390, 1280]:
+                with self.subTest(path=path, width=width):
+                    self.page.set_viewport_size({"width": width, "height": 844})
+                    video = self.page.locator('iframe[src*="youtube.com/embed/"]')
+                    box = video.bounding_box()
+                    self.assertLessEqual(box["x"] + box["width"], width)
+                    self.assertAlmostEqual(box["height"], box["width"] * 9 / 16, delta=1)
+                    if width == 1280:
+                        self.assertEqual(box["width"], 560)
+                    editor = self.page.locator('iframe[src*="codebunga.com/embed/"]')
+                    self.assertEqual(editor.bounding_box()["height"], 600)
 
     def test_long_page_titles_fit_on_one_banner_line(self):
         paths = [

@@ -17,14 +17,13 @@ draft: false
 from PIL import Image
 img = Image.new('RGB', (60, 30), 'red')
 img.save('pil_red.png')
-#This uses a nested while loop to change the picture.
+# Move one pixel right and one pixel down each time.
 x = 0
 y = 0
-while x < 10:
- while y < 20:
-   img.putpixel( (x,y), (0, 0, 0))
-   x += 1
-   y += 1
+while x < 20 and y < 20:
+    img.putpixel((x, y), (0, 0, 0))
+    x += 1
+    y += 1
 img.save('pil_red.png')
 ```
 
@@ -56,37 +55,43 @@ This is the picture after adding the rectangle.
 
 ## Modifying your own colorboard!
 
-Here are two templates to assist your colorboard modifications.
+Try each template on its own. Change the board color and starting position to make your own design. On this 60 by 30 board, choose an `x` from 0 to 59 and a `y` from 0 to 29.
 
 #### Template One: Adding a line
 
 ```python
-# Template for adding a line
-initial_position_x = 0 #make change here
-initial_position_y = 0 #make change here
-width = 0 #make change here
-height = 0 #make change here
-color = (0,0,0) #make change here
-while initial_position_x < width:
-    while initial_position_y < height:
-        img.putpixel( (x,y), color)
-        initial_position_x += 1
-        initial_position_y += 1
+from PIL import Image
+
+img = Image.new('RGB', (60, 30), 'red')
+width, height = img.size
+x = 0
+y = 0
+color = (0, 0, 0)
+while x < width and y < height:
+    img.putpixel((x, y), color)
+    x += 1
+    y += 1
 img.save('pixel-activity2.png')
 ```
 
 #### Template Two: Adding a rectangle
 
+To fit the whole 20 by 10 rectangle, start at an `x` from 0 to 40 and a `y` from 0 to 20. Try starting closer to the edge. The `min()` function picks the smaller of two numbers, so the loops stop at the edge of the board.
+
 ```python
-# Template for adding a rectangle
-initial_position_x = 0 #make change here
-initial_position_y = 0 #make change here
-width = 0 #make change here
-height = 0 #make change here
-color = (0,0,0) #make change here
-for x in range(initial_position_x, width+initial_position_x):
-  for y in range(initial_position_y, height+initial_position_y):
-    img.putpixel( (x,y), color)
+from PIL import Image
+
+img = Image.new('RGB', (60, 30), 'red')
+initial_position_x = 10
+initial_position_y = 5
+width = 20
+height = 10
+color = (0, 0, 0)
+end_x = min(initial_position_x + width, img.width)
+end_y = min(initial_position_y + height, img.height)
+for x in range(initial_position_x, end_x):
+    for y in range(initial_position_y, end_y):
+        img.putpixel((x, y), color)
 img.save('pixel-activity2.png')
 ```
 

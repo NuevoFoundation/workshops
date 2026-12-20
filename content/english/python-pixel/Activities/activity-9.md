@@ -25,7 +25,7 @@ img = Image.open("cat.png")
 width = img.size[0]
 height = img.size[1]
 
-# Set up a new image with the half width and height
+# A half turn keeps the original dimensions.
 newimg = Image.new('RGB',(width,height) )
 
 # Set the pixel for the new image
@@ -73,25 +73,27 @@ The rotate image works using angles. For example, `rotate(45)` will tilt your pi
 Let’s give that a try! Let’s rotate the image before we save it:
 
 ```python
-    image = Image.open("cat.jpg")
-    image.rotate(90)
-    image.save("myCat.jpg")
+from PIL import Image
+image = Image.open("cat.png")
+image.rotate(90)
+image.save("Mycat.png")
 ```
 
 Hmm, the picture didn’t seem to rotate. Why? Well, the image we opened is saved in the image variable. When we rotate the picture, we don’t save the rotated picture in any variable, so our code doesn’t save the rotated image.
 
-Let’s do this instead:
+Save the rotated image instead. Use `expand=True` so the whole cat fits when the width and height swap places.
 
 ```python
-    image = Image.open("cat.jpg")
-    image = image.rotate(90)
-    image.save("myCat.jpg")
+from PIL import Image
+image = Image.open("cat.png")
+image = image.rotate(90, expand=True)
+image.save("Mycat.png")
 ```
 
 Challenge: can you turn this image all the way around? Can you turn the image 3/4ths of the
 way around without using an angle > 180? (Hint: try using negative angle numbers!)
 
-Rotated all the way around, my image looks like this:
+After a half turn (180 degrees), my image looks like this:
 
 <img src="../../media/upside_down.png" alt="cat upside down" width="50%">
 </br>

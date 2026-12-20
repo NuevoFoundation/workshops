@@ -135,15 +135,15 @@ The correct ladder will be highlighted in green.
 
 <!-- Drag Block -->
 <div id="div1" class ="codeBlocks" style="clear: left;" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" src="assets/ladder.png" draggable="true" ondragstart="drag(event)" id="drag1">
+  <img class="img" src="assets/ladder.png" alt="Red ladder" draggable="true" ondragstart="drag(event)" id="drag1">
 </div>
 
 <div id="div2" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" src="assets/ladder_green.png" draggable="true" ondragstart="drag(event)" id="drag2">
+  <img class="img" src="assets/ladder_green.png" alt="Green ladder" draggable="true" ondragstart="drag(event)" id="drag2">
 </div>
 
 <div id="div3" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" src="assets/ladder_yellow.png" draggable="true" ondragstart="drag(event)" id="drag3">
+  <img class="img" src="assets/ladder_yellow.png" alt="Yellow ladder" draggable="true" ondragstart="drag(event)" id="drag3">
 </div>
 
 </div> <!-- hill_div -->

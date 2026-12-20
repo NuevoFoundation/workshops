@@ -7,7 +7,7 @@ draft: false
 
 <p style="text-align: center;"><iframe title="Coloring a mandala flower with Python Turtle" width="560" height="315" src="https://youtube.com/embed/X3cGRSyeJrs" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></p>
 
-![alt text width="70%"](../media/mandala-blue.png "mandala flower with blue pedals")
+![Blue figure eights overlap to form the petals of a mandala flower.](../media/mandala-blue.png)
 
 Now that we have the shape of a mandala flower, it’s time to color it! We’re still going to use the `turtle.color()` method; however this time we’re going to use an RGB value instead of a string color value, so that we can produce a larger variety of colors.
 
@@ -15,12 +15,19 @@ Now that we have the shape of a mandala flower, it’s time to color it! We’re
 
 ## RGB (Red-Green-Blue) colors
 
-In primary school, you might recall that by mixing colors together, you can produce new colors. For example, combining red and blue together make purple. We can also change the amount of red and blue mixed together to create different shades of purple. The computer does something similar to produce colors. By combining various intensities of red, green, and blue, we can create different colors, such as powder blue, golden yellow, and salmon pink. Click [here](https://htmlcolorcodes.com/color-names/) to see the colors and their corresponding hexadecimal form.
+Your screen mixes red, green and blue light to make different colors. For example, mixing red and green light gives you yellow. Explore this [list of colors and their RGB values](https://htmlcolorcodes.com/color-names/).
 
-In the `turtle.color()` method, we can specify three integer arguments corresponding to the amount of red, green, and blue to mix. Each integer must be between `0` and `255` inclusive. One example can be `turtle.color(30, 100, 238)`, which produces a dark shade of blue.
+The three numbers in `turtle.color()` tell the turtle how much red, green and blue to mix, in that order. First, use `turtle.colormode(255)` to tell the turtle that each number can be any whole number from 0 to 255.
 
 {{% /notice %}}
 
-Update your mandala flower to use a color of your liking. Feel free to experiment with different colors!
+Add these two lines in the space marked for Activity 9:
+
+```python
+turtle.colormode(255)
+turtle.color(30, 100, 238)
+```
+
+Run your code. You should see a blue flower. Change one number at a time and run it again to see how the color changes.
 
 <iframe title="Interactive Python Turtle code editor for coloring a mandala flower" src="https://codebunga.com/embed/56kdzx6h" width="100%" height="600" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>

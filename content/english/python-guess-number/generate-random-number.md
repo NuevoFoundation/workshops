@@ -4,14 +4,14 @@ draft: false
 weight: 1
 ---
 
-Python includes a library called `random` that helps you generate random numbers. You can use this in your program by writing `import random` at the top of your program and using the `randint` function to generate a number between a range.
+Python's `random` library can pick a number for your game. Use `import random` to load the library. Then use `randint(1, 10)` to pick a whole number from 1 to 10. Both 1 and 10 are possible.
 
-This would generate a random number between 1 and 10.
 ```python
-    random.randint(1,10)
+import random
+print(random.randint(1, 10))
 ```
 
-Try running the below code a few times to see what you get!
+Run the code a few times. You should see one number each time. You might even get the same number twice!
 
 {{% notice tip %}}
 You can also play around by changing the range of random numbers. It's fun, give it a try!
