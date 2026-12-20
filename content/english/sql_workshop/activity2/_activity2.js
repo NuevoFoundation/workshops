@@ -166,7 +166,8 @@ function check(){
     hide_boxes();
 
     document.getElementById("planet").src="assets/Show_Planet.png";
-    document.getElementById("gps").src="assets/GPS.png";
+    display2.alt = "GPS: You arrived at the Planet of Fun at coordinate 6.";
+    display2.src = "assets/GPS.png";
   } else {
     alert("Try Again, Space Cadet!");
   }

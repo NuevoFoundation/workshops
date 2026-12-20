@@ -41,13 +41,13 @@ Before we start adding effects to our song, let's breakdown the pieces of the tw
 
 <div class="row">
   <div class="column">
-    <img src="../img/Robot_2_Pink.PNG" width="45%">
+    <img src="../img/Robot_2_Pink.PNG" alt="" width="45%">
   </div>
   <div class="column">
-    <img src="../img/Robot_1_Green.PNG" width="45%">
+    <img src="../img/Robot_1_Green.PNG" alt="" width="45%">
   </div>
   <div class="column">
-    <img src="../img/Robot_2_Blue.PNG" width="45%">
+    <img src="../img/Robot_2_Blue.PNG" alt="" width="45%">
   </div>
 </div>
 
@@ -60,9 +60,9 @@ Since we are more familiar with using effects, let's add an effect to our song.
 3. We need to replace the parameters with our own values. Put an integer value for `track`. Let's put 2.
 4. For the rest of the effect parameters, click on **Open** beside the `setEffect` API and you will see a link to "Every Effect Explained in Detail". Click on it to open this section on the right side of your window.
 
-<img src="../img/screenshot-seteffect-open.png" height="400"/>
+<img src="../img/screenshot-seteffect-open.png" alt="The Open button beside setEffect in the API tab shows how the function works." height="400"/>
 
-<img src="../img/screenshot-seteffect-explain.png" width="200"/>
+<img src="../img/screenshot-seteffect-explain.png" alt="setEffect(track, type, parameter, value) applies one effect setting to the whole track." width="200"/>
 
 5. You may notice that Earsketch has many different variations of effects. By default, you should see section 10.1 BANDPASS on the right. For now, we will use the DELAY from section 10.4 as `type` in our `setEffect` function call.
 6. Now that we have chosen our `type`, we need an `parameter`. Navigate to section 10.4 on the right to check out different parameters supported for DELAY. Here is a picture of that section. We recommend using the DELAY\_FEEDBACK.

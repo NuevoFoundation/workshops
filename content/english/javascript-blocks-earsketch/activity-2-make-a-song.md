@@ -15,6 +15,6 @@ Now that you have learned how to add sounds to Earsketch, let's try and make a s
 
 Your code should now look something like this:
 
-<img src="../img/screenshot-fit-media-2.png" height="400"/>
+<img src="../img/screenshot-fit-media-2.png" alt="Two fitMedia blocks add sounds to separate tracks that play at the same time." height="400"/>
 
 ![Robot making a song](https://media.giphy.com/media/9RJRzvIuKGrL3tAchc/giphy.gif)

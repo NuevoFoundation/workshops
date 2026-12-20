@@ -86,16 +86,16 @@ The height corresponds to the number of loops at the base of the key. The correc
 
     <!-- Position of first key -->
     <div id="div1" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <img class="img" src="assets/Key1.png" draggable="true" ondragstart="drag(event)" id="drag1">
+      <img class="img" src="assets/Key1.png" alt="Gold key with one loop" draggable="true" ondragstart="drag(event)" id="drag1">
     </div> 
 
     <!-- Drag Block -->
     <div id="div2" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <img class="img" src="assets/Key2.png" draggable="true" ondragstart="drag(event)" id="drag2">
+      <img class="img" src="assets/Key2.png" alt="Gold key with two loops" draggable="true" ondragstart="drag(event)" id="drag2">
     </div> 
 
     <div id="div3" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-      <img class="img" src="assets/Key3.png" draggable="true" ondragstart="drag(event)" id="drag3">
+      <img class="img" src="assets/Key3.png" alt="Gold key with three loops" draggable="true" ondragstart="drag(event)" id="drag3">
     </div> 
 
     <!-- Drop Location -->

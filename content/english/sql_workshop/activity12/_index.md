@@ -78,7 +78,7 @@ Everyone is having a good time at the party! The inventor has also arrived, now 
 </div>
 
 <h4 id="answer"></h4>
-<img id = "plot">
+<img id="plot" alt="">
 
 <!-- Unhide plot and certificate after finding inventor -->
 <div class="resume_plot" id="resume_plot" style="visibility:hidden">

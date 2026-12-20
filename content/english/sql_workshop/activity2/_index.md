@@ -73,19 +73,19 @@ The `WHERE` command allows you to only show data that you want.
 <br><br>
 
 <div id="div1" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" id="answer5" src="assets/Equal.PNG" draggable="true" ondragstart="drag(event)" id="drag1">
+  <img class="img" id="answer5" src="assets/Equal.PNG" alt="Equals sign (=)" draggable="true" ondragstart="drag(event)" id="drag1">
 </div>
 
 <div id="div2" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer2" src="assets/galaxy_block.png" draggable="true" ondragstart="drag(event)" id="drag2">
+  <img class="img" img id="answer2" src="assets/galaxy_block.png" alt="galaxy" draggable="true" ondragstart="drag(event)" id="drag2">
 </div>
 
 <div id="div3" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer4" src="assets/Planet_Name_Block.png" draggable="true" ondragstart="drag(event)" id="drag3">
+  <img class="img" img id="answer4" src="assets/Planet_Name_Block.png" alt="planet_name" draggable="true" ondragstart="drag(event)" id="drag3">
 </div>
 
 <div id="div4" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer6" src="assets/Planet_Fun_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag4">
+  <img class="img" img id="answer6" src="assets/Planet_Fun_Block.PNG" alt="'Planet of Fun';" draggable="true" ondragstart="drag(event)" id="drag4">
 </div>
 
 <div style="clear: both;"></div>
@@ -93,11 +93,11 @@ The `WHERE` command allows you to only show data that you want.
 <div id="buffer" class="codeBlocks" style="border: none;"></div>
 
 <div id="div5" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer1" src="assets/Select_From_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag5">
+  <img class="img" img id="answer1" src="assets/Select_From_Block.PNG" alt="SELECT * FROM" draggable="true" ondragstart="drag(event)" id="drag5">
 </div>
 
 <div id="div6" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer3" src="assets/Where_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag5">
+  <img class="img" img id="answer3" src="assets/Where_Block.PNG" alt="WHERE" draggable="true" ondragstart="drag(event)" id="drag5">
 </div>
 
 <div style="clear: both;"></div>
@@ -118,7 +118,7 @@ The `WHERE` command allows you to only show data that you want.
 <h3> Now that you know where the Planet of Fun is, we can find more information about it and ignore the other planets. Let's go to the Planet of Fun! </h3>
 </div>
 
-<img src="" id="gps">
+<img id="gps" alt="">
 
 <!-- Tells User to continue mission -->
 <div class="resume_plot" id="resume_plot" style="visibility:hidden">

@@ -16,8 +16,8 @@ A circle is a round shape that looks like a ring or a hoop. The radius is the di
 To do this we can make use of the `turtle.circle(x)` method, which takes an integer `x` as the radius of the circle. (You may recall that `2 * radius` is how wide the circle is.) Having the radius as an **argument** means we can decide how big or small the circle should be.
 
 ``` python
-  import turtle
-  turtle.circle(20)
+import turtle
+turtle.circle(20)
 ```
 
 In the above example, the circle is 40 pixels wide and the circle is drawn in a counterclockwise direction. If the argument to `turtle.circle()` is negative, then the circle is drawn in a clockwise direction and it is opposite to the original version.

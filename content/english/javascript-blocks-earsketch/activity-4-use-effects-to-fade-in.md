@@ -9,7 +9,7 @@ Now that you have one effect in your song, let's try to fade in the introduction
 
 In activity 3, we used `setEffect` function to apply an effect to a specific track for the entire duration of the song, but what if you only want a specific section of your song to have an effect? Use the `setEffect` function with more parameters!
 
-<img src="../img/screenshot-seteffect2.png" height="30"/>
+<img src="../img/screenshot-seteffect2.png" alt="setEffect inputs in order: track, effect type, parameter, start value, start measure, end value and end measure." height="30"/>
 
 - `startValue`: The starting value applied to the parameter
 - `start`: The measure at which the starting value is set
@@ -35,4 +35,4 @@ This version of the `setEffect` allows for us to perform *automation* on a speci
 
 Your code should now look something like this:
 
-<img src="../img/screenshot-set-effect-2.png" height="400"/>
+<img src="../img/screenshot-set-effect-2.png" alt="A second setEffect block changes VOLUME using GAIN to fade in the sound." height="400"/>

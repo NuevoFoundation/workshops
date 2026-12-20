@@ -7,11 +7,11 @@ draft: false
 
 Let's take a closer look at the pre-existing code and understand what it means. 
 
-<img src="../img/screenshot-setup-complete.png" height="400"/>
+<img src="../img/screenshot-setup-complete.png" alt="The starter script has a setTempo block set to 120 beats per minute." height="400"/>
 
 The `setTempo()` function allows you to set the overall project tempo. Tempo is the speed at which a piece of music is played. Changing a project's tempo allows for different styles of music to be created. Try changing the tempo of your `setTempo` function by changing the number in the block and see what happens! Please make sure it is a number between 45-220. Below are some suggestions for tempos you can use.
 
-<img src="../img/img-tempo1.png" height="200"/>
+<img src="../img/img-tempo1.png" alt="Example tempos in beats per minute: disco 120, pop and hip hop 110 to 140, house 120 to 135, dubstep about 140, drum and bass 150 to 180." height="200"/>
 
 Now that our tempo is set, it is time to add sounds. To do so, we must utilize the `fitMedia()` function. We will be placing the new code below the `setTempo()` function block.
 
@@ -21,7 +21,7 @@ Now that our tempo is set, it is time to add sounds. To do so, we must utilize t
 2. Drag the `fitMedia()` block to insert it below the `setTempo` block.
 3. You may notice that when the block is added, Earsketch produces some placeholder texts that we will need to replaced later. These placeholder texts are also known as `parameters`.
 
-<img src="../img/screenshot-parameters.png" height="100"/>
+<img src="../img/screenshot-parameters.png" alt="Below setTempo, the fitMedia block takes sound, track, start and end in that order." height="100"/>
 
 We will be replacing each of these texts with a valid value.
 
@@ -31,7 +31,7 @@ We will be replacing each of these texts with a valid value.
 
 Your code should now look something like this:
 
-<img src="../img/screenshot-fit-media.png" height="400"/>
+<img src="../img/screenshot-fit-media.png" alt="A sound from the Sounds tab fills the first slot of the fitMedia block." height="400"/>
 
 {{% notice warning %}}
 
@@ -47,6 +47,6 @@ Make sure the function blocks and text are placed correctly.
 
 The **Digital Audio Workstation** (DAW) is the area which the sounds appear in. It is at the center top of your EarSketch window. The following is an example of how different sections of a song may look in the DAW.
 
-<img src="../img/screenshot-daw.png" height="400"/>
+<img src="../img/screenshot-daw.png" alt="Sound clips on separate tracks line up along a timeline. Clips stacked above one another play together." height="400"/>
 
 {{% /notice %}}

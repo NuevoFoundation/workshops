@@ -62,7 +62,7 @@ Students can use different wording as long as both new lines are f-strings and i
 
 ### Activity 3: Decide the Champion
 
-**Challenge:** Personalize and test both championship endings.
+**Challenge:** Personalize and test the announcements for a win, a tie and a loss.
 
 ```python
 team_name = "Lightning FC"
@@ -80,6 +80,8 @@ print(f"Score: {team_name} {team_goals} - {opponent_goals} {opponent_name}")
 if team_goals > opponent_goals:
     print(f"{team_name} wins! Confetti fills the stadium.")
     print(f"Captain {captain_name} lifts the cup with the whole team!")
+elif team_goals == opponent_goals:
+    print(f"It's a tie! {team_name} and {opponent_name} prepare for penalties.")
 else:
     print(f"{opponent_name} wins the championship.")
     print(f"{team_name} played with courage and will return even stronger!")
@@ -92,11 +94,16 @@ team_goals = 3
 opponent_goals = 2
 ```
 
-Test the other path with:
+Test the loss with:
 
 ```python
 team_goals = 1
 opponent_goals = 2
 ```
 
-The workshop intentionally uses two final paths. A tied score can be discussed as an extension after students are comfortable with `if`/`else`.
+Test the tie with equal scores. Only the tie announcement should appear after the score.
+
+```python
+team_goals = 2
+opponent_goals = 2
+```
