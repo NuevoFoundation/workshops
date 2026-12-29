@@ -317,6 +317,16 @@ class WorkshopExplorerTests(unittest.TestCase):
             "rgb(241, 246, 241)"
         )
 
+    def test_header_returns_to_the_current_language_catalog(self):
+        for catalog in ["/", "/es/", "/ky/"]:
+            with self.subTest(catalog=catalog):
+                self.page.goto(self.base_url + catalog + "web-basics/", wait_until="domcontentloaded")
+                header = self.page.locator("header #secondrow")
+                workshops = header.locator("li.Bomeo-selected a")
+                logo = header.locator(".col-xs-10 a")
+                for link in [workshops, logo]:
+                    self.assertEqual(link.get_attribute("href"), catalog)
+
     def test_python_basics_link_navigates_only_from_workshop_metadata(self):
         self.assertEqual(self.chip("Python Basics").locator("a").count(), 0)
         for path in ["/adventure/", "/python-earsketch/", "/ml-machine-learning/"]:

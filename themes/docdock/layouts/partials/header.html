@@ -112,7 +112,7 @@
                                 <a class="sc-fjdhpX izNzAG" href="https://nuevofoundation.org/what-we-do">{{ i18n "what-we-do" }}</a>
                             </li>
                             <li class="sc-gZMcBi Bomeo-selected jgBGVn">
-                                <a class="izNzAG" href="/">{{ i18n "workshops" }}<span></span></a>
+                                <a class="izNzAG" href="{{ .Site.Home.RelPermalink }}">{{ i18n "workshops" }}<span></span></a>
                             </li>
                             <li class="sc-gZMcBi Bomeo">
                                 <a class="sc-fjdhpX izNzAG" href="https://nuevofoundation.org/get-involved">{{ i18n "get-involved" }}</a>
@@ -135,7 +135,7 @@
                 <div class="hidden-lg hidden-md hidden-sm col-xs-12">
                     <div class="row">
                         <div class="col-xs-10">
-                            <a class="sc-fjdhpX izNzAG active" aria-current="page" href="/">
+                            <a class="sc-fjdhpX izNzAG active" aria-current="page" href="{{ .Site.Home.RelPermalink }}">
                                 <img alt="Nuevo Foundation Logo" class="sc-dnqmqq emolVn"
                                     src="{{"images/Logo_long.0f097b90.svg" | relURL}}" height="60%" /></a>
                         </div>
