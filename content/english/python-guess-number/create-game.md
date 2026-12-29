@@ -12,7 +12,7 @@ You will need to know how to use the following concepts. If you are not familiar
 - <a href="../../python-basics/basics/writing-to-console/" target="_blank">Writing to console</a>
 - <a href="../../python-basics/basics/reading-from-console/" target="_blank">Reading from the console</a>
 - <a href="../../python-basics/conditional-statements-loops/conditional-statements/" target="_blank">Conditional statements</a>
-- <a href="/python-guess-number/random/" target="_blank">Random numbers</a>
+- <a href="../generate-random-number/" target="_blank">Random numbers</a>
 
 You will need to code this game so that it randomly generates a number.
 

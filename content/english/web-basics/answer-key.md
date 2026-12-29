@@ -73,7 +73,7 @@ Solution should have:
       </ul>
     </div>
     <h3>I hope we get to play soon!</h3> 
-    <img id="dog" src="https://aka.ms/Benji-the-dog">
+    <img id="dog" src="https://aka.ms/Benji-the-dog" alt="Benji the dog">
   </body>
 </html>
 ```
@@ -179,7 +179,7 @@ The contact form is already added for the students. They will simply need to mod
     </div>
 
     <h3>I hope we get to play soon!</h3> 
-    <img id="dog" src="https://aka.ms/Benji-the-dog">
+    <img id="dog" src="https://aka.ms/Benji-the-dog" alt="Benji the dog">
   </body>
 </html>
 ```

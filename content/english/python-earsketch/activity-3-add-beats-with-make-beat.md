@@ -66,21 +66,21 @@ Now, it's time to add beats to your song!
 
 2. Scroll through the **API** list on the left side of the code editor and find the first `makeBeat()` function.
 
-<img src="../img/screenshot-find-makebeat.png" height="400"/>
+<img src="../img/screenshot-find-makebeat.png" alt="The first of the two makeBeat entries is highlighted in the API tab." height="400"/>
 
 3. Click on the **Paste** icon on the right corner of `makeBeat()` to insert the function below the `fitMedia` function.
 
-<img src="../img/icon-paste.png"/>
+<img src="../img/icon-paste.png" alt="Paste button with a clipboard icon."/>
 
 4. Once again, when you paste the function, Earsketch produces some `parameters` that we will need to replace later.
 
-<img src="../img/screenshot-makebeat.png" />
+<img src="../img/screenshot-makebeat.png" alt="makeBeat(sound, track, start, beat)" />
 
 You can specify your own values for the following:
 
 - `sound` - Navigate to the **Sounds** pane. Click on **GENRES** and then click on the **MAKEBEAT** filter. Find a sound you like from this list.
 
-<img src="../img/screenshot-makebeat-sounds.png" height="400"/>
+<img src="../img/screenshot-makebeat-sounds.png" alt="The Sounds tab shows the MAKEBEAT filter selected under Genres and matching sounds below." height="400"/>
 
 - `track` - Select any positive integer as the track number. Make sure it's a track number that you haven't used yet.
 - `start` - Specify which measure to start the beat.

@@ -47,7 +47,9 @@ function check()
    if (trimmedPotential == "dr.phi")
    {
     document.getElementById("answer").innerHTML = "You found the inventor! Now he can combine the Legendary Totems of Fun into a more powerful Totem! This Totem unleashes a force field around the Planet of Fun! The planet is saved from the invaders!";
-    document.getElementById("plot").src="assets/Planet_Fun.png";
+    var plot = document.getElementById("plot");
+    plot.alt = "A force field around the Planet of Fun keeps the invading ships out.";
+    plot.src = "assets/Planet_Fun.png";
     
     /* Display the checkmark */
     var checkmark = document.getElementById("resume_plot");

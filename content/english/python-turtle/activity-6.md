@@ -9,7 +9,7 @@ draft: false
 
 <img src="../media/bee_turtle_chat.png" alt="Bee turtle chat" width="25%"/>
 
-Our first step is to draw a smaller beehive so that we can draw both the beehive and the flower on the screen. We have already done this for you - do you see what we have changed in order to draw a smaller beehive?
+Let's make room for a flower next to Alex's honeycomb. In the starter code, change both `turtle.forward(50)` calls to `turtle.forward(20)`. This makes the hexagons smaller and keeps their edges lined up.
 
 ``` python
 def draw_hexagon():
@@ -27,8 +27,8 @@ def draw_honeycomb():
 Next, we need to move the turtle to a new location to draw the flower (we don’t want to draw the flower on top of the beehive!). To do this, we first need to use the following methods:
 
 ``` python
-turtle.penup() 
-turtle.goto(x,y)
+turtle.penup()
+turtle.goto(100, 100)
 turtle.pendown()
 ```
 
@@ -45,6 +45,6 @@ The `x` and  `y` in the `turtle.goto()` method are the `x` and `y` coordinates o
 
 {{% /notice %}}
 
-To complete this activity, move the turtle to position (100, 100) on the canvas. This will move it to the top-right corner.
+After `draw_honeycomb()`, move the turtle to `(100, 100)`. You should see the turtle 100 pixels to the right and 100 pixels above the center, with no line connecting it to the honeycomb.
 
 <iframe title="Interactive Python Turtle code editor for practicing coordinates" src="https://codebunga.com/embed/zamtp76x" width="100%" height="600" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>

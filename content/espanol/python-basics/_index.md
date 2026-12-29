@@ -4,7 +4,8 @@ description: "Aprende conceptos básicos del uso del lenguaje de programación P
 date: 2022-09-19T14:45:38-07:00
 language: "python"
 prereq: "ninguno"
-difficulty: "Principiante"
+difficulties: ["beginner"]
+topics: ["programming-basics"]
 icon: "fab fa-python"
 draft: false
 ---

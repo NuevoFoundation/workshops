@@ -36,7 +36,7 @@ self.paddles.append(Paddle(  # The left paddle
 ### Activity 4
 
 ```python
- self.paddles.append(Paddle(  # The right paddle
+self.paddles.append(Paddle(  # The right paddle
       self.BALL_VELOCITY,
       pygame.K_UP,
       pygame.K_DOWN,
@@ -56,17 +56,8 @@ font_name = pygame.font.match_font(font_label)
 
 ### Activity 6
 
-```python
-if ball.x < 0
-    self.RIGHTSCORE = self.RIGHTSCORE + 1
-    ball.x = self.BALLXSTARTPOSITION
-    ball.y = self.BALLYSTARTPOSITION
-    ball.velocity = self.BALL_VELOCITY
-    ball.angle = self.BALL_ANGLE
-```
+When the ball passes the right edge, the left player scores. Use `if ball.x >= self.WIDTH:` in the block that awards that point and returns the ball to the center. The condition `ball.x < 0` checks the left edge.
 
 ### Activity 7
 
-```python
-if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-```
+Replace `pygame.K_BACKSPACE` with `pygame.K_ESCAPE` in the condition `if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:`. Keep the indented lines that close the game.

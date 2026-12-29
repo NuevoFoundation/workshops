@@ -25,6 +25,7 @@ To draw a square, we need to follow these steps:
 5. Go forward for 50 steps
 6. Turn left by 90 degrees
 7. Go forward for 50 steps
+8. Turn left by 90 degrees to face the direction you started in
 
 Remember to use `turtle.forward()` to draw lines. To turn 90 degrees left, you need to pass `90` as the argument to the `turtle.left()` method:
 

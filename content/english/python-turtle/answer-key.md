@@ -89,9 +89,11 @@ draw_honeycomb()
 
 ### Activity 6
 
+Change both `turtle.forward(50)` calls in `draw_hexagon()` and `draw_honeycomb()` to `turtle.forward(20)`. After `draw_honeycomb()`, add:
+
 ```python
 turtle.penup()
-turtle.goto(300, 300)
+turtle.goto(100, 100)
 turtle.pendown()
 ```
 
@@ -118,22 +120,27 @@ mandala_flower()
 
 ### Activity 9
 
-```python
-def mandala_flower():
-  turtle.color(30, 100, 160)
-  for i in range(35):
-    figure_8()
-    turtle.right(10)
+Add these two lines in the space marked for Activity 9, before the drawing starts.
 
-mandala_flower()
+```python
+turtle.colormode(255)
+turtle.color(30, 100, 238)
 ```
 
 ### Activity 10
 
+Keep `import random` at the top of the starter code. Update `mandala_flower()` and keep the call to it at the bottom of the program.
+
 ```python
+import random
+
 def mandala_flower():
+  turtle.colormode(255)
   for i in range(35):
-    turtle.color(random.randint(0, 256),random.randint(0, 256), random.randint(0, 256)) 
+    red = random.randint(0, 255)
+    green = random.randint(0, 255)
+    blue = random.randint(0, 255)
+    turtle.color(red, green, blue)
     figure_8()
     turtle.right(10)
 

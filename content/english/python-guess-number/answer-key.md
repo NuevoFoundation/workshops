@@ -6,13 +6,12 @@ draft: false
 hidden: true
 ---
 
-## Playing with randit
+## Generate a random number
 
 ```python
 import random
 
-number = random.randint(1,100)
-print("your randomly generated number is", number)
+print(random.randint(1, 10))
 ```
 
 ## Create the 'Guess the number game'

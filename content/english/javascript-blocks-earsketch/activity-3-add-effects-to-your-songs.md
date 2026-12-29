@@ -11,7 +11,7 @@ draft: false
 
 Before we start adding effects to our song, let's breakdown the pieces of the two `setEffect` functions:
 
-<img src="../img/screenshot-seteffect1.png" height="30"/>
+<img src="../img/screenshot-seteffect1.png" alt="setEffect block inputs: track, effect type, parameter and value." height="30"/>
 
 - `track`: The track number to which the effect is applied to. Note: To apply an effect to the Master track, use 0 as the value for track. The master track is where all the audio is collectively played together. This is an easy way to apply an effect to all the sounds being processed.
 - `effectType`: The specific effect being used
@@ -37,13 +37,13 @@ Before we start adding effects to our song, let's breakdown the pieces of the tw
 
 <div class="row">
   <div class="column">
-    <img src="../img/Robot_2_Pink.PNG" width="45%">
+    <img src="../img/Robot_2_Pink.PNG" alt="" width="45%">
   </div>
   <div class="column">
-    <img src="../img/Robot_1_Green.PNG" width="45%">
+    <img src="../img/Robot_1_Green.PNG" alt="" width="45%">
   </div>
   <div class="column">
-    <img src="../img/Robot_2_Blue.PNG" width="45%">
+    <img src="../img/Robot_2_Blue.PNG" alt="" width="45%">
   </div>
 </div>
 
@@ -59,4 +59,4 @@ Now that we are more familiar with using effects, let's add an effect to our son
 
 Your code should now look something like this:
 
-<img src="../img/screenshot-set-effect-1.png" height="400"/>
+<img src="../img/screenshot-set-effect-1.png" alt="A setEffect block below the two fitMedia blocks applies DELAY to track 2 using DELAY_FEEDBACK." height="400"/>

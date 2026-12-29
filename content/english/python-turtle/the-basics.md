@@ -33,7 +33,7 @@ In the code above, `"orange"` is a string. Other examples of strings include `"1
 
 ## Arguments
 
-Arguments are inputs that you pass in to **methods** to use. In our example, `turtle.color()` needs a **string** argument representing the name of the color to set the turtle, so we passed in `"orange"` as an **argument** to the method. We could also have told it to change the color to something else, but it has to have been a color that `turtle.color()` understands. The colors that it recognizes are: `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"`, `"purple"`, `"black"`, `"pink"`, and `"gray"`. If we send in anything else besides one of these color strings, we get the default color, which is black.
+An **argument** is an input you give a method. In `turtle.color("orange")`, the argument is the string `"orange"`. You can also try `"red"`, `"yellow"`, `"green"` or `"blue"`. If you get a color error, check the spelling and quotation marks.
 
 {{% /notice %}}
 
@@ -67,9 +67,7 @@ turtle.color("orange")
 turtle.forward(50)
 ```
 
-Now that we have completed our code, press **run**. You should see the following in the result screen:
-
-If so, great! If not, please ask for help.
+Press **Run**. You should see an orange line 50 pixels long, starting at the center and going to the right. If you don't see a line, check that `turtle.forward(50)` comes after `turtle.color("orange")`.
 
 As an exercise, try understanding what the following line of code does, and try adding this to your code. What does it do?
 

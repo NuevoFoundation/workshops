@@ -17,4 +17,4 @@ Here is an example:
 ![alt text](../media/attribute-sm.png "img tag example")
 
 And here is the result:
-<img src="../media/benji.jpg" width="40%" />
+<img src="../media/benji.jpg" alt="Benji the dog holding a toy in his mouth." width="40%" />

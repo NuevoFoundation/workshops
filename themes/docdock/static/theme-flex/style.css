@@ -745,6 +745,12 @@ article section.page table td:first-child code {
   background-color: transparent;
   padding: 0;
 }
+article section.page iframe[src^="https://www.youtube.com/embed/"][width^="560"],
+article section.page iframe[src^="https://youtube.com/embed/"][width^="560"] {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
 article section.page img {
   border: 0;
   max-width: 100%;

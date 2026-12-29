@@ -59,23 +59,23 @@ The `SELECT` command allows you to choose what data to show from a database.
 <br>
 
 <div id="div1" class ="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
- <img class="img" id="answer1" src="assets/Select_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag1" align: top left> <!-- style="border: 1px solid green;"> -->
+ <img class="img" id="answer1" src="assets/Select_Block.PNG" alt="SELECT" draggable="true" ondragstart="drag(event)" id="drag1" align: top left> <!-- style="border: 1px solid green;"> -->
 </div>
 
 <div id="div2" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer2" src="assets/Asterix_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag2">
+  <img class="img" img id="answer2" src="assets/Asterix_Block.PNG" alt="Asterisk (*)" draggable="true" ondragstart="drag(event)" id="drag2">
 </div>
 
 <div id="div3" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer4" src="assets/galaxy_block.png" draggable="true" ondragstart="drag(event)" id="drag3">
+  <img class="img" img id="answer4" src="assets/galaxy_block.png" alt="galaxy" draggable="true" ondragstart="drag(event)" id="drag3">
 </div>
 
 <div id="div4" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer3" src="assets/From_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag4">
+  <img class="img" img id="answer3" src="assets/From_Block.PNG" alt="FROM" draggable="true" ondragstart="drag(event)" id="drag4">
 </div>
 
 <div id="div5" class="codeBlocks" ondrop="drop(event)" ondragover="allowDrop(event)">
-  <img class="img" img id="answer5" src="assets/Semicolon_Block.PNG" draggable="true" ondragstart="drag(event)" id="drag5">
+  <img class="img" img id="answer5" src="assets/Semicolon_Block.PNG" alt="Semicolon (;)" draggable="true" ondragstart="drag(event)" id="drag5">
 </div>
 
 <div style="clear: both;"></div> 

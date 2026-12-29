@@ -18,34 +18,28 @@ img.save('pixel-activity1.png')
 ## Activity2
 This is the sample answer to draw a line from the middle of the color board from Activity1 to its bottom right corner.
 ```python
-#Create your color board
 from PIL import Image
 
-# setup image first
-img = Image.new('RGB', (60, 30), 'red')
-
-initial_position_x = 50
-initial_position_y = 50
-width = 100
-height = 100
-color = (0,0,0) #make change here
-while initial_position_x < width:
-    while initial_position_y < height:
-        img.putpixel( (x,y), color)
-        initial_position_x += 1
-        initial_position_y += 1
+img = Image.new('RGB', (100, 100), 'blue')
+width, height = img.size
+x = width // 2
+y = height // 2
+while x < width and y < height:
+    img.putpixel((x, y), (0, 0, 0))
+    x += 1
+    y += 1
 img.save('pixel-activity2.png')
 ```
 
 ## Activity3
 This is the sample answer to create a H which is colorful.
 Refer image to this:
-<img src="../media/ac3sample.png">
+<img src="../media/ac3sample.png" alt="Two white vertical lines joined by a yellow bar form an H on a pink background.">
 
 ```python
 from PIL import Image
 img = Image.new('RGB', (60, 30), 'pink')
-#This uses nested while loop to change the colorboard.
+# Use nested for loops to draw each part of the H.
 for x in range(10, 15):
   for y in range(5, 25):
     img.putpixel( (x,y), (255, 255, 255))
@@ -64,7 +58,7 @@ This is the sample answer to create a green filter.
 from PIL import Image
 #Open the cat image
 img = Image.open("cat.png");
-#Blue filters
+# Keep only the green channel.
 for i in range(img.size[0]):    # for every col:
     for j in range(img.size[1]):    # For every row
             color = img.getpixel( (i,j) )
@@ -81,7 +75,7 @@ from PIL import Image
 img = Image.open("cat.png")
 #Grey filters
 for i in range((img.size[0] // 2)):    #for first-half cols:
-    for j in range((img.size[1]):    
+    for j in range(img.size[1]):
             color = img.getpixel( (i,j) )
             #Highlight: Get color: GREY
             GREY = (color[0] + color[1] + color[2]) // 3
@@ -98,19 +92,22 @@ from PIL import Image
 img = Image.open("cat.png")
 width=img.size[0]
 height=img.size[1]
-#Set up a new image with the half width and height
-newimg=Image.new('RGB',(width//2, height) )
-#Set the pixel for the new image
-for i in range(width//2, width):    
-    for j in range(height):    # For every row
-            color = img.getpixel( (i,j) ) #get the color from original image
-            newimg.putpixel((i,j),color)# put the color into new image
+start = width // 2
+newimg = Image.new('RGB', (width - start, height))
+for i in range(start, width):
+    for j in range(height):
+        color = img.getpixel((i, j))
+        newimg.putpixel((i - start, j), color)
 newimg.save("Mycat.png")
 ```
 
 ## Activity7
 This is the sample answer to change the background color from yellow to black.
 ```python
+from PIL import Image
+img = Image.open("nuevo.png")
+width, height = img.size
+newimg = Image.new('RGB', (width, height))
 newcolor=(0,0,0)
 coloryellow=img.getpixel( (0,0) )
 for i in range(width):    
@@ -131,7 +128,7 @@ from PIL import Image
 img = Image.open("cat.png")
 width=img.size[0]
 height=img.size[1]
-#Set up a new image with the half width and height
+# A flip keeps the original dimensions.
 newimg=Image.new('RGB',(width,height) )
 #Set the pixel for the new image
 for i in range(width):    
@@ -143,17 +140,15 @@ newimg.save("Mycat.png")
 ```
 
 ## Activity9
-This is the sample answer to rotate your cat 90 degree counter-clock-wise!.
+Rotate your cat 90 degrees counterclockwise. Each column becomes a row, starting at the bottom.
 ```python
+from PIL import Image
 img = Image.open("cat.png")
-width=img.size[0]
-height=img.size[1]
-#Set up a new image with the half width and height
-newimg=Image.new('RGB',(height,width) )
-#Set the pixel for the new image
-for i in range(width):         # For every col
-    for j in range(height):    # For every row
-            color = img.getpixel( (i, j) ) #get the color from original image
-            newimg.putpixel((j, i),color) # put the color into new image
+width, height = img.size
+newimg = Image.new('RGB', (height, width))
+for i in range(width):
+    for j in range(height):
+        color = img.getpixel((i, j))
+        newimg.putpixel((j, width - 1 - i), color)
 newimg.save("Mycat.png")
 ```
