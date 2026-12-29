@@ -232,6 +232,22 @@ class WorkshopExplorerTests(unittest.TestCase):
                     self.assertEqual(dimensions["whiteSpace"], "nowrap")
                     self.assertLessEqual(dimensions["text"], dimensions["available"] + 0.5)
 
+    def test_last_lesson_finishes_instead_of_restarting_the_workshop(self):
+        for path in [
+            "/python-earsketch/activity-5-use-effects-to-fade-in/",
+            "/es/adventure/story-board-code/",
+            "/pt-br/machine-learning/closing/",
+            "/kr/machine-learning/closing/",
+            "/ru/python-turtle/activity-11/",
+        ]:
+            with self.subTest(path=path):
+                self.page.goto(self.base_url + path, wait_until="domcontentloaded")
+                self.assertTrue(self.page.locator(".workshop-complete-words").is_visible())
+                self.assertEqual(self.page.locator("#navigation .nav-next").count(), 0)
+                self.page.locator("#navigation .nav-prev").click()
+                self.page.locator("#navigation .nav-next").click()
+                self.assertEqual(self.page.url, self.base_url + path)
+
     def test_mobile_page_navigation_stays_within_viewport(self):
         self.page.goto(
             self.base_url + "/es/pygame-pong/activity-6/",
