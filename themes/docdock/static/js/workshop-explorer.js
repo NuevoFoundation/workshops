@@ -3,8 +3,8 @@
  *
  * Behavior:
  *  - Multi-select chips within a dimension → OR; across dimensions → AND.
- *  - Search matches title + description substring (case-insensitive).
- *  - Group-by re-parents cards under heading sections while preserving DOM.
+ *  - Search matches title and description text or a localized category label.
+ *  - Group-by shows a card under each matching heading.
  *  - State is reflected to location.hash so URL sharing restores selections.
  *  - No framework, no new runtime deps.
  */
@@ -15,15 +15,11 @@
   var filters = document.querySelector(".workshop-explorer-filters");
   if (!explorer || !filters) return;
 
-  // Collect all card list items and remember their original positions.
+  var catalog = explorer.querySelector(".children");
   var cards = Array.prototype.slice.call(
     explorer.querySelectorAll(".workshop-button")
   );
   if (cards.length === 0) return;
-
-  var originalParents = cards.map(function (c) {
-    return { card: c, parent: c.parentNode, next: c.nextSibling };
-  });
 
   var searchInput = filters.querySelector(".we-search-input");
   var clearBtn = filters.querySelector("#we-clear");
@@ -33,6 +29,16 @@
   var chipGroups = Array.prototype.slice.call(
     filters.querySelectorAll(".we-chip-group")
   );
+  var categoryLabels = new Map();
+  cards.forEach(function (card) {
+    var labels = [];
+    ["difficulties", "language", "topics"].forEach(function (dim) {
+      tokens(card.getAttribute("data-" + dim)).forEach(function (key) {
+        labels.push(labelForGroupKey(dim, key).toLowerCase());
+      });
+    });
+    categoryLabels.set(card, labels);
+  });
 
   // State: { difficulties: Set, prereq: Set, language: Set, topics: Set, q: string, group: string }
   var state = {
@@ -141,7 +147,8 @@
       var q = state.q.toLowerCase();
       var title = (card.getAttribute("data-title") || "").toLowerCase();
       var desc = (card.getAttribute("data-description") || "").toLowerCase();
-      if (title.indexOf(q) === -1 && desc.indexOf(q) === -1) return false;
+      if (title.indexOf(q) === -1 && desc.indexOf(q) === -1 &&
+          categoryLabels.get(card).indexOf(q) === -1) return false;
     }
     // difficulties: set of tokens, OR within dimension.
     if (state.difficulties.size) {
@@ -169,22 +176,6 @@
       if (!ok2) return false;
     }
     return true;
-  }
-
-  function restoreCardHomes() {
-    originalParents.forEach(function (rec) {
-      if (rec.card.parentNode !== rec.parent) {
-        if (rec.next && rec.next.parentNode === rec.parent) {
-          rec.parent.insertBefore(rec.card, rec.next);
-        } else {
-          rec.parent.appendChild(rec.card);
-        }
-      }
-    });
-    if (groupContainer && groupContainer.parentNode) {
-      groupContainer.parentNode.removeChild(groupContainer);
-    }
-    groupContainer = null;
   }
 
   function getGroupBuckets(dim, visibleCards) {
@@ -221,7 +212,11 @@
   }
 
   function render() {
-    restoreCardHomes();
+    if (groupContainer) {
+      cards.forEach(function (card) { catalog.appendChild(card); });
+      groupContainer.remove();
+      groupContainer = null;
+    }
 
     var visibleCount = 0;
     var visibleCards = [];
@@ -236,7 +231,7 @@
 
     // Grouping — rebuild container.
     if (state.group && state.group !== "none" && visibleCount > 0) {
-      var ul = explorer.querySelector(".children");
+      var ul = catalog;
       if (ul) {
         groupContainer = document.createElement("div");
         groupContainer.className = "workshop-explorer-groups";
@@ -265,7 +260,8 @@
           var groupUl = document.createElement("ul");
           groupUl.className = "children children-card";
           buckets[key].forEach(function (card) {
-            groupUl.appendChild(card);
+            // A card can belong to more than one topic or difficulty.
+            groupUl.appendChild(card.parentNode === ul ? card : card.cloneNode(true));
           });
           section.appendChild(groupUl);
           groupContainer.appendChild(section);
@@ -274,8 +270,7 @@
         ul.style.display = "none";
       }
     } else {
-      var ul2 = explorer.querySelector(".children");
-      if (ul2) ul2.style.display = "";
+      if (catalog) catalog.style.display = "";
     }
 
     if (emptyEl) emptyEl.hidden = visibleCount > 0;
@@ -308,11 +303,8 @@
   var searchDebounce = null;
   searchInput.addEventListener("input", function () {
     clearTimeout(searchDebounce);
-    var v = searchInput.value;
-    searchDebounce = setTimeout(function () {
-      state.q = v.trim();
-      render();
-    }, 120);
+    state.q = searchInput.value.trim();
+    searchDebounce = setTimeout(render, 120);
   });
 
   groupSelect.addEventListener("change", function () {

@@ -80,6 +80,9 @@
            autocomplete="off" spellcheck="false" />
   </div>
 
+  <span class="we-result-count" role="status" aria-live="polite"
+        data-template="{{ i18n "workshop-explorer-count" }}"></span>
+
   <div class="we-body" id="we-body" hidden>
   <div class="we-chip-group" data-dimension="difficulties" role="group"
        aria-label="{{ i18n "tax.dim.difficulty" }}">
@@ -160,9 +163,6 @@
       <i class="fas fa-xmark" aria-hidden="true"></i>
       {{ i18n "workshop-explorer-clear" }}
     </button>
-
-    <span class="we-result-count" role="status" aria-live="polite"
-          data-template="{{ i18n "workshop-explorer-count" }}"></span>
   </div>
   </div>
 </section>
